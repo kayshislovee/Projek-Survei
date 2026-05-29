@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Survei SMK — Kuliah Sejalur?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">📊 SMK × Kuliah</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Penelitian Minat Studi · 2026</p>
+      <h1 class="hero-heading">
+        Seberapa banyak<br>
+        alumni SMK yang<br>
+        <em>kuliah sejalur?</em>
+      </h1>
+      <p class="hero-desc">
+        Kami mengumpulkan data dari lulusan SMK untuk melihat seberapa besar
+        kesesuaian antara jurusan SMK dengan pilihan kuliah mereka.
+        Isi survei di bawah dan lihat hasilnya langsung!
+      </p>
+      <div class="hero-actions">
+        <a href="#isi-survei" class="btn-primary">Ikut Isi Survei</a>
+        <a href="#hasil" class="btn-ghost">Lihat Hasil ↓</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="big-stat-card">
+        <div class="bsc-label">Sejalur dengan SMK</div>
+        <div class="bsc-number" id="hero-pct">–</div>
+        <div class="bsc-sub">dari <span id="hero-total">–</span> responden</div>
+        <div class="bsc-bar-wrap">
+          <div class="bsc-bar" id="hero-bar"></div>
+        </div>
+        <div class="bsc-updated">diperbarui <span id="hero-updated">–</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section class="hasil" id="hasil">
+    <div class="container">
+      <div class="section-header">
+        <h2>Hasil Sementara</h2>
+        <button class="refresh-btn" onclick="fetchData()" id="refresh-btn">
+          <span class="refresh-icon">↻</span> Refresh
+        </button>
+      </div>
+
+      <div class="cards-row">
+        <div class="result-card rc-yes">
+          <div class="rc-top">
+            <span class="rc-icon">✓</span>
+            <span class="rc-tag">Sejalur</span>
+          </div>
+          <div class="rc-num" id="stat-sejalur">–</div>
+          <div class="rc-pct" id="pct-sejalur">–%</div>
+          <div class="rc-bar-wrap"><div class="rc-bar" id="bar-sejalur"></div></div>
+        </div>
+
+        <div class="result-card rc-no">
+          <div class="rc-top">
+            <span class="rc-icon">✗</span>
+            <span class="rc-tag">Tidak Sejalur</span>
+          </div>
+          <div class="rc-num" id="stat-tidak">–</div>
+          <div class="rc-pct" id="pct-tidak">–%</div>
+          <div class="rc-bar-wrap"><div class="rc-bar" id="bar-tidak"></div></div>
+        </div>
+
+        <div class="result-card rc-total">
+          <div class="rc-top">
+            <span class="rc-icon">∑</span>
+            <span class="rc-tag">Total</span>
+          </div>
+          <div class="rc-num" id="stat-total">–</div>
+          <div class="rc-pct">Responden</div>
+          <div class="rc-bar-wrap"><div class="rc-bar" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <!-- DONUT -->
+      <div class="chart-section">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 180 180" class="donut-svg">
+            <circle class="d-track" cx="90" cy="90" r="64"/>
+            <circle class="d-tidak" cx="90" cy="90" r="64" id="seg-tidak"
+              stroke-dasharray="0 402" stroke-dashoffset="0"/>
+            <circle class="d-sejalur" cx="90" cy="90" r="64" id="seg-sejalur"
+              stroke-dasharray="0 402" stroke-dashoffset="0"/>
+          </svg>
+          <div class="donut-label">
+            <div class="dl-num" id="donut-pct">–%</div>
+            <div class="dl-text">sejalur</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="cl-item">
+            <span class="cl-dot cd-yes"></span>
+            <div>
+              <div class="cl-name">Sejalur</div>
+              <div class="cl-val" id="leg-sejalur">– orang</div>
+            </div>
+          </div>
+          <div class="cl-item">
+            <span class="cl-dot cd-no"></span>
+            <div>
+              <div class="cl-name">Tidak Sejalur</div>
+              <div class="cl-val" id="leg-tidak">– orang</div>
+            </div>
+          </div>
+          <div class="cl-note">
+            Data diambil langsung dari Google Spreadsheet.<br>
+            Refresh otomatis setiap 60 detik.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="form-section" id="isi-survei">
+    <div class="container">
+      <div class="form-intro">
+        <h2>Isi Surveinya Yuk!</h2>
+        <p>Cuma butuh 2 menit. Jawaban kamu langsung masuk ke grafik di atas.</p>
+      </div>
+      <div class="form-embed">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLScTL8Z7euhkJ5rHhxYyE_4hs8z_sHlHkaoQrrqk9JpRDjRXvw/viewform?embedded=true"
+          width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+          Memuat…
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Penelitian Minat Lanjut Studi Siswa SMK &nbsp;·&nbsp; Data bersumber dari Google Spreadsheet</p>
+    </div>
+  </footer>
+
+  <!-- Script utama -->
+  <script src="script.js"></script>
+</body>
+</html>
